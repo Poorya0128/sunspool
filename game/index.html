@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUNSPOOL — The Last Daylight Airline</title>
+<style>html,body{margin:0;height:100%;background:#091922;overflow:hidden}
+#wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+canvas{position:absolute;left:0;top:0;display:block}
+#hud{pointer-events:none}</style></head>
+<body><div id="wrap"><canvas id="gl"></canvas><canvas id="hud" width="1280" height="800"></canvas></div>
+<script>window.__sunErrors=[];addEventListener('error',function(e){window.__sunErrors.push(String(e.message||e.type));var d=document.getElementById('err')||document.body.appendChild(document.createElement('div'));d.id='err';d.style.cssText='position:fixed;left:12px;bottom:12px;color:#ffb3a0;background:rgba(60,10,5,.85);padding:8px 12px;font:14px monospace;z-index:9';d.textContent='Error: '+window.__sunErrors[window.__sunErrors.length-1];});</script>
+<script defer src="vendor/three.min.js"></script>
+<script defer src="core.js"></script><script defer src="aircraft.js"></script>
+<script defer src="basin.js"></script><script defer src="sky.js"></script>
+<script defer src="looms.js"></script><script defer src="flight.js"></script>
+<script defer src="contracts.js"></script><script defer src="career.js"></script>
+<script defer src="effects.js"></script><script defer src="hud.js"></script>
+<script defer src="cockpit.js"></script><script defer src="screens.js"></script>
+<script defer src="sound.js"></script><script defer src="game.js"></script>
+</body></html>
