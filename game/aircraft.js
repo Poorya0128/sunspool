@@ -1,23 +1,112 @@
-'use strict';var TH=THREE;
-(()=>{const M=(g,m)=>new TH.Mesh(g,m),G=()=>new TH.Group(),C=h=>new TH.Color(h),V=a=>new TH.Vector3(a[0],a[1],a[2]),S=Sun,BG=TH.BoxGeometry,CG=TH.CylinderGeometry,SG=TH.SphereGeometry,TG=TH.TorusGeometry,CiG=TH.CircleGeometry,PG=TH.PlaneGeometry,BuG=TH.BufferGeometry,F32=TH.Float32BufferAttribute,MSM=TH.MeshStandardMaterial,MBM=TH.MeshBasicMaterial,TubeG=TH.TubeGeometry,Cat=TH.CatmullRomCurve3,ExtG=TH.ExtrudeGeometry;
-const add=(o,p)=>{p.add(o);return o;};
-const tube=(pts,r,mat,p,seg)=>add(M(new TubeG(new Cat(pts.map(V)),seg||36,r,6),mat),p);
-S.makeMaterials=spec=>{const std=(color,rough,metal,extra)=>S.Art.mat(color+'/'+rough+'/'+metal+'/'+(extra?extra.emissive:''),()=>new MSM(Object.assign({color,roughness:rough,metalness:metal},extra||{})));
-return{primary:std(spec.primary,.31,.24),shadowRed:std(0x912E25,.48,.15),ivory:std(0xFFF0CF,.35,.18),stripe:std(spec.stripe,.32,.25),brass:std(0xD99843,.25,.64),graphite:std(0x23343B,.47,.34),rubber:std(0x17242B,.84,.02),glass:std(0x184A5B,.17,.38),filament:std(0xFFF6B0,.4,.1,{emissive:0xFFAC37,emissiveIntensity:1.8}),wingUnder:std(0xD7C5A8,.5,.12),seam:std(0x854A35,.62,.08),steel:std(0x809294,.31,.59),leather:std(0x77472E,.82,.03)};};
-const catmull=(p0,p1,p2,p3,t)=>{const t2=t*t,t3=t2*t;return .5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3);};
-S.loft=(sections,around,subdiv,colourAt)=>{const rings=[];
-for(let i=0;i<sections.length-1;i++)for(let s=0;s<subdiv;s++){const t=s/subdiv,a=sections[Math.max(0,i-1)],b=sections[i],c=sections[i+1],d=sections[Math.min(sections.length-1,i+2)],ring=[b[0]+(c[0]-b[0])*t];
-for(let k=1;k<4;k++)ring.push(S.clamp(catmull(a[k],b[k],c[k],d[k],t),Math.min(b[k],c[k]),Math.max(b[k],c[k])));rings.push(ring);}
+var TH=THREE;
+(()=>{
+const M=(g,m)=>new TH.Mesh(g,m),
+G=()=>new TH.Group(),
+C=h=>new TH.Color(h),
+V=a=>new TH.Vector3(a[0],a[1],a[2]),
+S=Sun,
+BG=TH.BoxGeometry,
+CG=TH.CylinderGeometry,
+SG=TH.SphereGeometry,
+TG=TH.TorusGeometry,
+CiG=TH.CircleGeometry,
+PG=TH.PlaneGeometry,
+BuG=TH.BufferGeometry,
+F32=TH.Float32BufferAttribute,
+MSM=TH.MeshStandardMaterial,
+MBM=TH.MeshBasicMaterial,
+TubeG=TH.TubeGeometry,
+Cat=TH.CatmullRomCurve3,
+ExtG=TH.ExtrudeGeometry;
+const add=(o,p)=>(p.add(o),o)
+const tube=(pts,r,mat,p,seg)=>
+add(M(new TubeG(new Cat(pts.map(V)),seg||36,r,6),mat),p);
+S.makeMaterials=spec=>{
+const std=(color,rough,metal,extra)=>S.Art.mat(
+color+'/'+rough+'/'+metal+'/'+(extra?extra.emissive:''),
+()=>new MSM(Object.assign(
+{color,roughness:rough,metalness:metal},extra||{})));
+return{
+primary:std(spec.primary,.31,.24),
+shadowRed:std(0x912E25,.48,.15),
+ivory:std(0xFFF0CF,.35,.18),
+stripe:std(spec.stripe,.32,.25),
+brass:std(0xD99843,.25,.64),
+graphite:std(0x23343B,.47,.34),
+rubber:std(0x17242B,.84,.02),
+glass:std(0x184A5B,.17,.38),
+filament:std(0xFFF6B0,.4,.1,
+{emissive:0xFFAC37,emissiveIntensity:1.8}),
+wingUnder:std(0xD7C5A8,.5,.12),
+seam:std(0x854A35,.62,.08),
+steel:std(0x809294,.31,.59),
+leather:std(0x77472E,.82,.03)};
+};
+const catmull=(p0,p1,p2,p3,t)=>{
+const t2=t*t,t3=t2*t;
+return .5*((2*p1)+(-p0+p2)*t+
+(2*p0-5*p1+4*p2-p3)*t2+
+(-p0+3*p1-3*p2+p3)*t3);
+};
+S.loft=(sections,around,subdiv,colourAt)=>{
+const rings=[];
+for(let i=0;i<sections.length-1;i++)
+for(let s=0;s<subdiv;s++){
+const t=s/subdiv,
+a=sections[Math.max(0,i-1)],
+b=sections[i],c=sections[i+1],
+d=sections[Math.min(sections.length-1,i+2)],
+ring=[b[0]+(c[0]-b[0])*t];
+for(let k=1;k<4;k++)ring.push(S.clamp(
+catmull(a[k],b[k],c[k],d[k],t),
+Math.min(b[k],c[k]),Math.max(b[k],c[k])));
+rings.push(ring);
+}
 rings.push(sections[sections.length-1].slice());
-const pos=[],col=[],idx=[],angs=[];for(let j=0;j<around;j++)angs.push(j/around*Math.PI*2);
-[-.28,-.20].forEach(v=>{const ba=Math.asin(v);[ba,Math.PI-ba].forEach(x=>angs.push((x-.0015+6.2832)%6.2832,(x+.0015+6.2832)%6.2832));});
-angs.sort((x,y)=>x-y);angs.push(Math.PI*2);
-rings.forEach(ring=>{angs.forEach(ang=>{const sn=Math.sin(ang);pos.push(Math.cos(ang)*ring[2],ring[1]+sn*ring[3],ring[0]);const cc=colourAt(sn,ring[0]);col.push(cc.r,cc.g,cc.b);});});
+const pos=[],col=[],idx=[],angs=[];
+for(let j=0;j<around;j++)
+angs.push(j/around*Math.PI*2);
+[-.28,-.20].forEach(v=>{
+const ba=Math.asin(v);
+[ba,Math.PI-ba].forEach(x=>angs.push(
+(x-.0015+6.2832)%6.2832,
+(x+.0015+6.2832)%6.2832));
+});
+angs.sort((x,y)=>x-y);
+angs.push(Math.PI*2);
+rings.forEach(ring=>{
+angs.forEach(ang=>{
+const sn=Math.sin(ang);
+pos.push(Math.cos(ang)*ring[2],
+ring[1]+sn*ring[3],ring[0]);
+const cc=colourAt(sn,ring[0]);
+col.push(cc.r,cc.g,cc.b);
+});
+});
 const stride=angs.length;
-for(let r=0;r<rings.length-1;r++)for(let j=0;j<stride-1;j++){const a=r*stride+j,b=a+stride;idx.push(a,a+1,b,b,a+1,b+1);}
-[0,rings.length-1].forEach((ri,end)=>{const ring=rings[ri],ci=pos.length/3;pos.push(0,ring[1],ring[0]);const cc=colourAt(0,ring[0]);col.push(cc.r,cc.g,cc.b);
-for(let j=0;j<stride-1;j++){const a=ri*stride+j;if(end===0)idx.push(ci,a+1,a);else idx.push(ci,a,a+1);}});
-const geo=new BuG();geo.setAttribute('position',new F32(pos,3));geo.setAttribute('color',new F32(col,3));geo.setIndex(idx);geo.computeVertexNormals();return geo;};
+for(let r=0;r<rings.length-1;r++)
+for(let j=0;j<stride-1;j++){
+const a=r*stride+j,b=a+stride;
+idx.push(a,a+1,b,b,a+1,b+1);
+}
+[0,rings.length-1].forEach((ri,end)=>{
+const ring=rings[ri],ci=pos.length/3;
+pos.push(0,ring[1],ring[0]);
+const cc=colourAt(0,ring[0]);
+col.push(cc.r,cc.g,cc.b);
+for(let j=0;j<stride-1;j++){
+const a=ri*stride+j;
+if(end===0)idx.push(ci,a+1,a);
+else idx.push(ci,a,a+1);
+}
+});
+const geo=new BuG();
+geo.setAttribute('position',new F32(pos,3));
+geo.setAttribute('color',new F32(col,3));
+geo.setIndex(idx);
+geo.computeVertexNormals();
+return geo;
+};
 S.wingGeometry=(stations,sign,spec,mats,paint)=>{paint=paint||{tipX:7.05*spec.span,stripes:true,ss:spec.span,ch:spec.chord,hinge:[[1.4,4.4,.57,.54],[4.6,7.75,.62,.58]]};
 const steps=24,pos=[],col=[],idx=[],ivory=C(0xFFF0CF),under=C(0xD7C5A8),tip=C(spec.tip),stripe=C(spec.stripe);
 const surf=(st,u,top)=>{if(paint.hinge){const ax=Math.abs(st[0])/paint.ss;for(const h of paint.hinge)if(ax>=h[0]&&ax<=h[1]){const hz=S.lerp(h[2],h[3],(ax-h[0])/(h[1]-h[0]))*paint.ch;u*=S.clamp((hz-st[2])/(st[3]-st[2]),0,1);break;}}

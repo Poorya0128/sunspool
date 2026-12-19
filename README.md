@@ -1,5 +1,12 @@
 # SUNSPOOL — The Last Daylight Airline
 
+[![make.fun bounty](https://make.fun/badge/best-flight-game-20261219-1200.svg)](https://make.fun/bounty/best-flight-game-20261219-1200)
+[![rank](https://make.fun/badge/Poorya0128/sunspool/rank.svg)](https://make.fun/bounty/best-flight-game-20261219-1200)
+[![reward](https://make.fun/badge/Poorya0128/sunspool/reward.svg)](https://make.fun/bounty/best-flight-game-20261219-1200)
+
+Entered in the make.fun bounty:
+https://make.fun/bounty/best-flight-game-20261219-1200
+
 A 3D flight game about carrying daylight home. Twelve sorties over the
 flooded Vesper Basin: take off at dusk, thread your aircraft through the
 solar looms strung between the two aerodromes, weave a thread of light
